@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aayush Mittal | AI Engineer</title>
+<meta name="claude:search" content="Git-themed developer portfolio of Aayush Mittal, an AI engineer in Gurugram, India, open to full-time, contract and freelance roles, working on agentic AI, LangGraph, RAG, AWS serverless and data engineering. Terminal-style hero, career contribution graph, stats cards, and an experience section styled as a git log.">
+<style>
+  :root {
+    --bg: #ffffff; --bg2: #f6f8fa; --text: #1f2328; --muted: #59636e; --line: #d1d9e0;
+    --green: #1a7f37; --green-soft: #aceebb; --green-mid: #4ac26b; --blue: #0969da; --purple: #8250df; --orange: #bc4c00;
+    --term: #0d1117; --term-text: #e6edf3; --term-muted: #8b949e;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --bg2: #151b23; --text: #e6edf3; --muted: #9198a1; --line: #3d444d;
+      --green: #3fb950; --green-soft: #196c2e; --green-mid: #2ea043; --blue: #58a6ff; --purple: #bc8cff; --orange: #f0883e;
+      --term: #010409; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d1117; --bg2: #151b23; --text: #e6edf3; --muted: #9198a1; --line: #3d444d;
+    --green: #3fb950; --green-soft: #196c2e; --green-mid: #2ea043; --blue: #58a6ff; --purple: #bc8cff; --orange: #f0883e;
+    --term: #010409; color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .mono { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; }
+  a { color: inherit; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 22px; }
+
+  nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg2); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 12px; }
+  .brand { text-decoration: none; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 10px; }
+  .branch { font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; color: var(--muted); background: var(--bg); }
+  .branch::before { content: "⎇ "; color: var(--green); }
+  .links { display: flex; gap: 18px; font-size: 13px; align-items: center; }
+  .links a { text-decoration: none; color: var(--muted); }
+  .links a:hover { color: var(--text); }
+  #theme { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; cursor: pointer; font-size: 13px; }
+
+  .hero { padding: 64px 0 48px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+  .kicker { color: var(--green); font-size: 13px; margin-bottom: 14px; }
+  h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.08; letter-spacing: -0.03em; }
+  h1 em { font-style: normal; color: var(--green); }
+  .lead { margin-top: 20px; color: var(--muted); font-size: 18px; max-width: 520px; }
+  .open { margin-top: 22px; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg2); }
+  .open .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green-mid); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) { .open .dot { animation: none; } }
+  .cta { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); background: var(--bg2); }
+  .btn.primary { background: var(--green-mid); color: #fff; border-color: transparent; }
+
+  .term { background: var(--term); color: var(--term-text); border-radius: 12px; border: 1px solid var(--line); overflow: hidden; font-size: 13px; }
+  .term-bar { display: flex; gap: 7px; padding: 10px 14px; background: rgba(128,128,128,.15); }
+  .term-bar i { width: 11px; height: 11px; border-radius: 50%; display: block; background: #ff5f56; }
+  .term-bar i:nth-child(2) { background: #ffbd2e; } .term-bar i:nth-child(3) { background: #27c93f; }
+  .term-body { padding: 16px; line-height: 1.7; overflow-x: auto; }
+  .term-body div { white-space: pre; }
+  .p { color: var(--term-muted); } .c { color: #7ee787; } .h { color: #e3b341; } .o { color: #ffa657; }
+  .cursor { display: inline-block; width: 8px; height: 15px; background: var(--term-text); vertical-align: middle; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .term-body div { opacity: 0; animation: show .01s forwards; }
+  .term-body div:nth-child(1) { animation-delay: .2s; } .term-body div:nth-child(2) { animation-delay: .7s; }
+  .term-body div:nth-child(3) { animation-delay: 1.1s; } .term-body div:nth-child(4) { animation-delay: 1.5s; }
+  .term-body div:nth-child(5) { animation-delay: 1.9s; } .term-body div:nth-child(6) { animation-delay: 2.3s; }
+  @keyframes show { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .term-body div { animation: none; opacity: 1; } .cursor { animation: none; } }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 24px; letter-spacing: -0.02em; margin-bottom: 28px; display: flex; align-items: center; gap: 10px; }
+  h2 small { font-size: 13px; color: var(--muted); font-weight: 400; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+  .stat { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .stat b { display: block; font-size: 36px; letter-spacing: -0.03em; line-height: 1.1; color: var(--green); }
+  .stat span { font-size: 13px; color: var(--muted); }
+  .stat:nth-child(3n+2) b { color: var(--blue); } .stat:nth-child(3n) b { color: var(--purple); }
+
+  .graph-box { margin-top: 18px; background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 20px; overflow-x: auto; }
+  .graph { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 14px); grid-auto-columns: 14px; gap: 4px; width: max-content; }
+  .graph i { border-radius: 3px; background: var(--line); display: block; }
+  .graph i.g1 { background: var(--green-soft); } .graph i.g2 { background: var(--green); }
+  .legend { margin-top: 14px; font-size: 12px; color: var(--muted); display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
+
+  .work { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .wcard { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .wcard .where { font-size: 12px; color: var(--orange); }
+  .wcard h3 { font-size: 18px; letter-spacing: -0.01em; }
+  .wcard p { font-size: 15px; color: var(--muted); }
+  .wcard .chips { margin-top: auto; padding-top: 6px; }
+  .log { position: relative; padding-left: 34px; }
+  .log::before { content: ""; position: absolute; left: 9px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+  .commit { position: relative; margin-bottom: 30px; }
+  .commit::before { content: ""; position: absolute; left: -33px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 3px solid var(--green); }
+  .commit .hash { font-size: 12px; color: var(--orange); }
+  .commit h3 { font-size: 18px; margin: 2px 0; }
+  .commit .meta { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 999px; background: var(--green-soft); color: var(--text); margin-left: 8px; }
+  .commit ul { list-style: none; display: grid; gap: 8px; }
+  .commit li { font-size: 15px; }
+  .commit li b { font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 6px; margin-right: 8px; background: var(--bg2); border: 1px solid var(--line); }
+  .feat { color: var(--green); } .perf { color: var(--orange); } .chore { color: var(--purple); }
+
+  .branches { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+  .branches div { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .branches h3 { font-size: 13px; color: var(--green); margin-bottom: 12px; font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { font-size: 13px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); }
+
+  .tags { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .tagcard { border: 1px solid var(--line); border-radius: 12px; padding: 18px; background: var(--bg2); }
+  .tagcard .v { font-size: 12px; color: var(--purple); }
+  .tagcard h3 { font-size: 16px; margin: 4px 0; }
+  .tagcard p { font-size: 14px; color: var(--muted); }
+
+  .merge { background: var(--term); color: var(--term-text); border-radius: 14px; padding: 36px; border: 1px solid var(--line); }
+  .merge h2 { margin-bottom: 12px; color: var(--term-text); }
+  .merge p { color: var(--term-muted); margin-bottom: 22px; max-width: 520px; }
+  .merge code { display: block; margin-bottom: 22px; font-size: 13px; color: #7ee787; overflow-x: auto; white-space: pre; }
+
+  footer { padding: 28px 0; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 800px) { .hero { grid-template-columns: 1fr; padding-top: 40px; } .links a { display: none; } .merge { padding: 24px; } }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand mono" href="#top">~/aayush-mittal <span class="branch">main</span></a>
+    <div class="links mono">
+      <a href="#work">work</a><a href="#log">git log</a><a href="#branches">branches</a><a href="#tags">tags</a><a href="#contact">contact</a>
+      <button id="theme" type="button" aria-label="Toggle theme">◐</button>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <p class="kicker mono">$ git checkout -b hello-world</p>
+      <h1>I ship <em>agentic AI</em> and data platforms that stay up.</h1>
+      <p class="lead">AI Engineer in Gurugram, India. 6 years building LLM systems, serverless backends and data pipelines, mostly in Python on AWS.</p>
+      <p class="open mono"><span class="dot"></span>Open to full-time, contract and freelance roles</p>
+      <div class="cta">
+        <a class="btn primary" href="#contact">git commit -m "let’s talk"</a>
+        <a class="btn" href="#log">git log</a>
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">↓ Resume</a>
+      </div>
+    </div>
+    <div class="term mono" aria-label="Terminal summary">
+      <div class="term-bar"><i></i><i></i><i></i></div>
+      <div class="term-body">
+        <div><span class="p">$</span> <span class="c">git config</span> user.name</div>
+        <div>Aayush Mittal</div>
+        <div><span class="p">$</span> <span class="c">git log</span> --oneline -3</div>
+        <div><span class="h">a41f9c2</span> feat: LangGraph agent platform</div>
+        <div><span class="h">7be03d1</span> feat: Bedrock RAG + LLM A/B evals</div>
+        <div><span class="p">$</span> <span class="cursor"></span></div>
+      </div>
+    </div>
+  </header>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Selected work <small class="mono">git show --stat</small></h2>
+    <div class="work">
+      <div class="wcard"><span class="where mono">Gartner</span><h3>Agentic AI platform</h3><p>Built multi-step agent workflows on LangGraph and LangChain, served from a serverless AWS Lambda backend.</p><div class="chips"><span>LangGraph</span><span>LangChain</span><span>AWS Lambda</span></div></div>
+      <div class="wcard"><span class="where mono">Gartner</span><h3>RAG on AWS Bedrock</h3><p>Designed retrieval-augmented generation pipelines on Bedrock so answers are grounded in source content.</p><div class="chips"><span>RAG</span><span>Bedrock</span><span>Python</span></div></div>
+      <div class="wcard"><span class="where mono">Gartner</span><h3>LLM A/B evaluation framework</h3><p>Created a framework for comparing LLM variants side by side, so model and prompt changes could be judged on the same inputs.</p><div class="chips"><span>Evaluation</span><span>LLMs</span><span>Python</span></div></div>
+      <div class="wcard"><span class="where mono">Gartner</span><h3>Real-time token streaming</h3><p>Streamed LLM output to clients token by token over WebSockets, so users see responses as they are generated.</p><div class="chips"><span>WebSocket</span><span>FastAPI</span></div></div>
+      <div class="wcard"><span class="where mono">Gartner</span><h3>MCP servers and observability</h3><p>Built MCP servers to expose tools and data to agents, and traced LLM workflows with Langfuse.</p><div class="chips"><span>MCP</span><span>Langfuse</span></div></div>
+      <div class="wcard"><span class="where mono">Gartner</span><h3>Microservices and data pipelines</h3><p>Developed FastAPI microservices and orchestrated data pipelines with Airflow.</p><div class="chips"><span>FastAPI</span><span>Airflow</span><span>SQL</span></div></div>
+      <div class="wcard"><span class="where mono">Gemini Solutions · PIMCO</span><h3>Fixed-income data pipelines</h3><p>Cut pipeline processing time by 70% through query tuning, parallelization and partitioning.</p><div class="chips"><span>SQL</span><span>Python</span><span>Performance</span></div></div>
+      <div class="wcard"><span class="where mono">Gemini Solutions · PIMCO</span><h3>Oracle to Snowflake and PostgreSQL migration</h3><p>Moved data workloads off Oracle onto Snowflake and PostgreSQL.</p><div class="chips"><span>Oracle</span><span>Snowflake</span><span>PostgreSQL</span></div></div>
+      <div class="wcard"><span class="where mono">Gemini Solutions</span><h3>APIs and serverless</h3><p>Built FastAPI services and AWS serverless components for client platforms.</p><div class="chips"><span>FastAPI</span><span>AWS Lambda</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="log">
+  <div class="wrap">
+    <h2>Experience <small class="mono">git log --graph</small></h2>
+    <div class="log">
+      <div class="commit">
+        <span class="hash mono">commit a41f9c2 · HEAD → main</span>
+        <h3>Gartner <span class="tag mono">Feb 2023 – Oct 2026</span></h3>
+        <div class="meta">Software Engineer, Advanced</div>
+        <ul>
+          <li><b class="mono feat">feat</b>LangGraph agentic AI platform on an AWS Lambda backend</li>
+          <li><b class="mono feat">feat</b>Bedrock RAG pipelines and an LLM A/B evaluation framework</li>
+          <li><b class="mono feat">feat</b>WebSocket token streaming for real-time responses</li>
+          <li><b class="mono chore">chore</b>FastAPI microservices, Airflow pipelines, MCP servers and Langfuse observability</li>
+        </ul>
+      </div>
+      <div class="commit">
+        <span class="hash mono">commit 3d9e5b8</span>
+        <h3>Gemini Solutions <span class="tag mono">Mar 2021 – Feb 2023</span></h3>
+        <div class="meta">Software Engineer II · Rising Star Award 2022</div>
+        <ul>
+          <li><b class="mono perf">perf</b>Cut PIMCO pipeline processing time by 70% with query tuning, parallelization and partitioning</li>
+          <li><b class="mono feat">feat</b>Oracle to Snowflake and PostgreSQL migration</li>
+          <li><b class="mono chore">chore</b>FastAPI services and AWS serverless components</li>
+        </ul>
+      </div>
+      <div class="commit">
+        <span class="hash mono">commit 0000001 · initial commit</span>
+        <h3>B.Tech, Computer Science <span class="tag mono">2017 – 2021</span></h3>
+        <div class="meta">UIET, Kurukshetra University</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="branches">
+  <div class="wrap">
+    <h2>Skills <small class="mono">git branch -a</small></h2>
+    <div class="branches">
+      <div><h3 class="mono">⎇ ai/</h3><div class="chips"><span>LangGraph</span><span>LangChain</span><span>RAG</span><span>Bedrock</span><span>Langfuse</span><span>MCP</span></div></div>
+      <div><h3 class="mono">⎇ backend/</h3><div class="chips"><span>Python</span><span>FastAPI</span><span>WebSockets</span><span>Redis</span></div></div>
+      <div><h3 class="mono">⎇ data/</h3><div class="chips"><span>Airflow</span><span>SQL</span><span>PostgreSQL</span><span>Snowflake</span></div></div>
+      <div><h3 class="mono">⎇ cloud/</h3><div class="chips"><span>AWS Lambda</span><span>Serverless</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="tags">
+  <div class="wrap">
+    <h2>Releases <small class="mono">git tag</small></h2>
+    <div class="tags">
+      <div class="tagcard"><span class="v mono">v2023</span><h3>AWS Certified Developer – Associate</h3><p>Amazon Web Services</p></div>
+      <div class="tagcard"><span class="v mono">v2022</span><h3>Rising Star Award</h3><p>Gemini Solutions</p></div>
+      <div class="tagcard"><span class="v mono">v2021</span><h3>B.Tech, Computer Science</h3><p>Kurukshetra University · CGPA 8.1</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="merge">
+      <h2>Open a pull request</h2>
+      <p>Working on agentic AI, RAG or data platforms? I’m open to full-time, contract and freelance roles, so I’d like to hear about it.</p>
+      <code class="mono">$ git remote add aayush linkedin.com/in/aayushmittal07</code>
+      <a class="btn primary" href="https://linkedin.com/in/aayushmittal07" target="_blank" rel="noopener">git push → LinkedIn</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap mono"><span>© 2026 Aayush Mittal</span><span>Gurugram, India · built with ☕ and git</span></div>
+</footer>
+
+<script>
+  document.getElementById('theme').addEventListener('click', function () {
+    var r = document.documentElement;
+    var dark = r.getAttribute('data-theme') === 'dark' ||
+      (!r.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    r.setAttribute('data-theme', dark ? 'light' : 'dark');
+  });
+</script>
+</body>
+</html>
